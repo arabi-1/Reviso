@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:reviso/app/theme/app_theme.dart';
 import 'package:reviso/app/theme/appearance.dart';
+import 'package:reviso/features/today/presentation/today_screen.dart';
 import 'package:reviso/shared/editorial.dart';
 
 enum Destination {
@@ -102,7 +103,16 @@ class _AppShellState extends State<AppShell> {
     },
   );
 
-  Widget _destinationPage() => Column(
+  Widget _destinationPage() => switch (_selected) {
+    Destination.today => TodayScreen(
+      onReview: () => _select(Destination.review),
+      onAssistant: () => _select(Destination.assistant),
+      onConceptMap: () => _select(Destination.conceptMap),
+    ),
+    _ => _developmentPage(),
+  };
+
+  Widget _developmentPage() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       PageHeading(_selected.label),
