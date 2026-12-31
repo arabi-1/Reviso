@@ -46,12 +46,16 @@ class TodayScreen extends ConsumerWidget {
     };
     final checks = ref.watch(_tasks);
     final study = EditorialPanel(
-      highlight: true,
+      radius: 20,
+      padding: const EdgeInsets.all(24),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('CONTINUE STUDYING', style: theme.textTheme.labelMedium),
-          const SizedBox(height: 12),
+          Text(
+            'Machine Learning · Lecture 6',
+            style: theme.textTheme.labelMedium,
+          ),
+          const SizedBox(height: 4),
           const SectionTitle('Gradient Descent & Backprop'),
           const Text('Pick up with optimization notes and active recall.'),
           const SizedBox(height: 20),
@@ -113,32 +117,55 @@ class TodayScreen extends ConsumerWidget {
         ),
       ],
     );
-    final tools = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SectionTitle('Study tools'),
-        EditorialPanel(
-          child: Column(
-            children: [
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.auto_awesome_outlined),
-                title: const Text('Ask Reviso'),
-                subtitle: const Text('In development'),
-                onTap: onAssistant,
+    final tools = LayoutBuilder(
+      builder: (context, constraints) {
+        final toolWidth = constraints.maxWidth < 300
+            ? constraints.maxWidth
+            : (constraints.maxWidth - 12) / 2;
+        return Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            for (final (name, icon, action) in [
+              ('Ask Reviso', Icons.auto_awesome_outlined, onAssistant),
+              ('Concept Map', Icons.account_tree_outlined, onConceptMap),
+            ])
+              SizedBox(
+                width: toolWidth,
+                child: EditorialPanel(
+                  radius: 20,
+                  padding: EdgeInsets.zero,
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(20),
+                      onTap: action,
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CircleAvatar(
+                              radius: 18,
+                              backgroundColor:
+                                  theme.colorScheme.primaryContainer,
+                              foregroundColor:
+                                  theme.colorScheme.onPrimaryContainer,
+                              child: Icon(icon, size: 18),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(name, style: theme.textTheme.titleSmall),
+                            const Text('In development'),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ),
-              const Divider(),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.account_tree_outlined),
-                title: const Text('Concept Map'),
-                subtitle: const Text('In development'),
-                onTap: onConceptMap,
-              ),
-            ],
-          ),
-        ),
-      ],
+          ],
+        );
+      },
     );
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -158,13 +185,30 @@ class TodayScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 20),
-            const Text('Daily study goal · 45 / 60 min · Sample data'),
-            const SizedBox(height: 8),
-            const LinearProgressIndicator(
-              value: 0.75,
-              minHeight: 8,
-              borderRadius: BorderRadius.all(Radius.circular(8)),
-              semanticsLabel: 'Daily study goal progress',
+            const EditorialPanel(
+              muted: true,
+              radius: 20,
+              padding: EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: 12,
+                    children: [
+                      Text('Daily study goal'),
+                      Text('45 / 60 min · Sample data'),
+                    ],
+                  ),
+                  SizedBox(height: 8),
+                  LinearProgressIndicator(
+                    value: 0.75,
+                    minHeight: 8,
+                    borderRadius: BorderRadius.all(Radius.circular(8)),
+                    semanticsLabel: 'Daily study goal progress',
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: Layout.sectionGap),
             if (wide)

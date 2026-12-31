@@ -120,6 +120,8 @@ class _ReviewCard extends StatelessWidget {
           )
         else ...[
           EditorialPanel(
+            radius: 20,
+            padding: const EdgeInsets.all(28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

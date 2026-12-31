@@ -114,13 +114,17 @@ class FocusScreen extends ConsumerWidget {
         const Text('Set aside time for one study task.'),
         const SizedBox(height: 24),
         EditorialPanel(
+          radius: 28,
           child: LayoutBuilder(
             builder: (context, constraints) => constraints.maxWidth >= 630
-                ? Row(
-                    children: [
-                      Expanded(child: controls),
-                      Expanded(child: illustration),
-                    ],
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 32),
+                    child: Row(
+                      children: [
+                        Expanded(child: illustration),
+                        Expanded(child: controls),
+                      ],
+                    ),
                   )
                 : Column(
                     children: [

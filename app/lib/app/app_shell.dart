@@ -134,8 +134,9 @@ class _AppShellState extends State<AppShell> {
     ],
   );
 
-  Widget _sidebar(BuildContext context) => SizedBox(
-    width: 230,
+  Widget _sidebar(BuildContext context) => Container(
+    width: 256,
+    color: Theme.of(context).colorScheme.surfaceContainerLow,
     child: ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -148,7 +149,7 @@ class _AppShellState extends State<AppShell> {
             selected: item == _selected,
             selectedTileColor: Theme.of(context).colorScheme.primaryContainer,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(28),
             ),
             leading: Icon(item.icon),
             title: Text(item.label),
@@ -206,8 +207,6 @@ class _Wordmark extends StatelessWidget {
   const _Wordmark();
 
   @override
-  Widget build(BuildContext context) => Text(
-    'Reviso',
-    style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 32),
-  );
+  Widget build(BuildContext context) =>
+      Text('Reviso', style: Theme.of(context).textTheme.headlineSmall);
 }
