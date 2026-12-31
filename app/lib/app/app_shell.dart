@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:reviso/app/theme/app_theme.dart';
 import 'package:reviso/app/theme/appearance.dart';
+import 'package:reviso/features/focus/presentation/focus_screen.dart';
 import 'package:reviso/features/today/presentation/today_screen.dart';
 import 'package:reviso/shared/editorial.dart';
 
@@ -104,6 +105,7 @@ class _AppShellState extends State<AppShell> {
   );
 
   Widget _destinationPage() => switch (_selected) {
+    Destination.focus => const FocusScreen(),
     Destination.today => TodayScreen(
       onReview: () => _select(Destination.review),
       onAssistant: () => _select(Destination.assistant),
