@@ -64,9 +64,18 @@ abstract final class AppTheme {
             headlineLarge: editorial(36, 42, FontWeight.w600),
             headlineMedium: editorial(26, 32, FontWeight.w600),
             headlineSmall: editorial(22, 28, FontWeight.w600),
-            bodyLarge: const TextStyle(fontSize: 16, height: 1.5),
-            bodyMedium: const TextStyle(fontSize: 14, height: 1.5),
-            bodySmall: const TextStyle(fontSize: 12, height: 1.5),
+            bodyLarge: base.textTheme.bodyLarge?.copyWith(
+              fontSize: 16,
+              height: 1.5,
+            ),
+            bodyMedium: base.textTheme.bodyMedium?.copyWith(
+              fontSize: 14,
+              height: 1.5,
+            ),
+            bodySmall: base.textTheme.bodySmall?.copyWith(
+              fontSize: 12,
+              height: 1.5,
+            ),
           )
           .apply(bodyColor: ink, displayColor: ink),
       dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),

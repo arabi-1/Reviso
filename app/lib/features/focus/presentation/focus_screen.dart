@@ -72,7 +72,7 @@ class FocusScreen extends ConsumerWidget {
                       session.length.inMinutes > 5
                   ? () => timer.adjust(-5)
                   : null,
-              child: const Text('âˆ’5 min'),
+              child: const Text('−5 min'),
             ),
             OutlinedButton(
               onPressed:

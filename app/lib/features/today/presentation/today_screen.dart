@@ -29,9 +29,9 @@ class TodayScreen extends ConsumerWidget {
   final VoidCallback onConceptMap;
 
   static const _plan = [
-    ('Summarize the OSI transport layer', 'Computer Networks Â· 20 min'),
-    ('Complete 15 active recall cards', 'Machine Learning Â· 15 min'),
-    ('Map subnetting and CIDR routing', 'Computer Networks Â· 25 min'),
+    ('Summarize the OSI transport layer', 'Computer Networks · 20 min'),
+    ('Complete 15 active recall cards', 'Machine Learning · 15 min'),
+    ('Map subnetting and CIDR routing', 'Computer Networks · 25 min'),
   ];
 
   @override
@@ -97,7 +97,7 @@ class TodayScreen extends ConsumerWidget {
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.style_outlined),
                 title: const Text('Gradient Descent & Backprop'),
-                subtitle: const Text('Machine Learning Â· 14 due'),
+                subtitle: const Text('Machine Learning · 14 due'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: onReview,
               ),
@@ -106,7 +106,7 @@ class TodayScreen extends ConsumerWidget {
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(Icons.style_outlined),
                 title: Text('TCP Congestion Control'),
-                subtitle: Text('Computer Networks Â· 9 due Â· preview'),
+                subtitle: Text('Computer Networks · 9 due · preview'),
               ),
             ],
           ),
@@ -158,7 +158,7 @@ class TodayScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 20),
-            const Text('Daily study goal Â· 45 / 60 min Â· Sample data'),
+            const Text('Daily study goal · 45 / 60 min · Sample data'),
             const SizedBox(height: 8),
             const LinearProgressIndicator(
               value: 0.75,

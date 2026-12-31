@@ -19,7 +19,7 @@ class ReviewScreen extends ConsumerWidget {
           children: [
             const PageHeading('Flashcard review'),
             const SizedBox(height: 8),
-            const Text('Sample review Â· Ratings apply to this session only'),
+            const Text('Sample review · Ratings apply to this session only'),
             const SizedBox(height: 24),
             if (wide)
               Row(
@@ -39,7 +39,7 @@ class ReviewScreen extends ConsumerWidget {
                               ),
                               title: Text(deck.title),
                               subtitle: Text(
-                                '${deck.subject} Â· ${deck.cards.length} cards',
+                                '${deck.subject} · ${deck.cards.length} cards',
                               ),
                               selected: index == session.deckIndex,
                               selectedTileColor: Theme.of(
@@ -65,7 +65,7 @@ class ReviewScreen extends ConsumerWidget {
                 ],
                 child: const Padding(
                   padding: EdgeInsets.symmetric(vertical: 12),
-                  child: Text('Choose sample deck  â–¾'),
+                  child: Text('Choose sample deck  ▾'),
                 ),
               ),
               review,
