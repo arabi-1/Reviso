@@ -1,21 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reviso/app/app_shell.dart';
 import 'package:reviso/app/theme/app_theme.dart';
-import 'package:reviso/core/constants/app_constants.dart';
-import 'package:reviso/features/home/presentation/home_screen.dart';
+import 'package:reviso/app/theme/appearance.dart';
 
-/// Root widget for the Reviso application.
-class RevisoApp extends StatelessWidget {
+class RevisoApp extends ConsumerWidget {
   const RevisoApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: AppConstants.appName,
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-      home: const HomeScreen(),
-    );
-  }
+  Widget build(BuildContext context, WidgetRef ref) => MaterialApp(
+    title: 'Reviso',
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.light,
+    darkTheme: AppTheme.dark,
+    themeMode: ref.watch(appearanceProvider),
+    home: const AppShell(),
+    routes: {AppearancePage.route: (_) => const AppearancePage()},
+  );
 }
