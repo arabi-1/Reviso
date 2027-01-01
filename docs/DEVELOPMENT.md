@@ -8,7 +8,12 @@
 
 ## 2. Environment Variables
 
-Copy `.env.example` to `.env` in `backend/` (or repo root) when configuring local secrets in later phases. Never commit `.env` files or API keys.
+Copy `app/config/local.example.json` to `app/config/local.json` and enter the
+Supabase project URL and publishable key. Flutter embeds these public values
+at build time. Keep privileged credentials out of this file.
+
+Copy the root `.env.example` to `backend/.env` and set the same
+`SUPABASE_URL`. Git ignores both local files.
 
 ## 3. Running the Flutter App
 
@@ -18,6 +23,12 @@ flutter pub get
 flutter analyze
 flutter test
 flutter build web
+```
+
+Pass the local configuration when running Flutter against Supabase.
+
+```bash
+flutter run -d chrome --dart-define-from-file=config/local.json
 ```
 
 ## 4. Running the FastAPI Backend
