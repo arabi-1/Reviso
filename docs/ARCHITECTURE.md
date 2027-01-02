@@ -42,7 +42,8 @@ Reviso/
 ## 3. Frontend Architecture (Flutter + Riverpod)
 
 - **Entry Point:** `lib/main.dart` wraps `RevisoApp` in `ProviderScope`.
-- **Theme Foundation:** `lib/app/theme/app_theme.dart` provides minimal light and dark `ThemeData` placeholders ready for Phase 2 Google Stitch design tokens.
+- **Theme Foundation:** `lib/app/theme/app_theme.dart` defines the approved light and dark Stitch palettes and typography.
+- **Authentication:** A Riverpod session provider listens to the Supabase authentication repository. Session state selects Welcome, password recovery, or the authenticated shell.
 - **Feature Modules:** Each feature under `lib/features/<feature>/` will follow a clean internal split (`presentation/`, `application/`, `data/`) as complexity grows.
 
 ## 4. Backend Architecture (FastAPI)
@@ -54,5 +55,5 @@ Reviso/
 
 ## 5. Planned Integration Boundaries (Future Phases)
 
-- **Authentication:** Flutter signs users in via Supabase Auth and attaches the `Authorization: Bearer <jwt>` header to FastAPI requests. FastAPI validates the JWT against Supabase's public key/secret.
+- **Authentication:** Future Flutter API calls can send the Supabase user access token as a bearer. FastAPI already requires a verified bearer at `GET /api/v1/me` and validates it using the configured project's public JWKS. See the [authentication setup](AUTHENTICATION.md).
 - **AI Operations:** Flutter sends study prompts/materials to FastAPI endpoints; FastAPI constructs prompts, calls the Gemini API, and returns structured JSON responses.

@@ -12,10 +12,10 @@ An AI-powered study companion that helps students understand, visualize, revise,
 - **UI Design:** Google Stitch (Phase 2)
 - **CI/CD:** GitHub Actions
 
-## Current Status (Phase 2)
+## Current Status (Phase 3A)
 
-- **Implemented** — Adaptive Flutter navigation, Stitch-based themes, a sample Today dashboard, a local Focus timer, and sample Flashcard Review on Android and web. FastAPI provides `/api/v1/health`.
-- **Planned** — Supabase Auth and RLS, saved study content, persistent spaced repetition, AI features, quizzes, planner, and analytics.
+- **Implemented** — Supabase email authentication, account settings, an adaptive Flutter study shell, and the Today, Focus, and Flashcard Review screens. FastAPI provides a public health check and authenticated account endpoint.
+- **Planned** — Row-level security for stored study data, saved study content, persistent spaced repetition, AI features, quizzes, planner, and analytics.
 
 ## Repository Structure
 
@@ -38,6 +38,7 @@ Reviso/
 - [Local Development & Contribution Guide](docs/DEVELOPMENT.md)
 - [AI Agent Guidelines](docs/AI_AGENT_GUIDELINES.md)
 - [Phase 2 handoff](docs/design/PHASE_2_HANDOFF.md)
+- [Authentication and Supabase setup](docs/AUTHENTICATION.md)
 
 ## Quick Start
 

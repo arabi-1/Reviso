@@ -28,8 +28,10 @@ flutter build web
 Pass the local configuration when running Flutter against Supabase.
 
 ```bash
-flutter run -d chrome --dart-define-from-file=config/local.json
+flutter run -d chrome --web-port=8080 --dart-define-from-file=config/local.json
 ```
+
+See [Authentication and Supabase setup](AUTHENTICATION.md) for redirect URLs and Google OAuth.
 
 ## 4. Running the FastAPI Backend
 
