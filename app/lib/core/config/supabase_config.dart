@@ -4,4 +4,5 @@ abstract final class SupabaseConfig {
   static const publishableKey = String.fromEnvironment(
     'SUPABASE_PUBLISHABLE_KEY',
   );
+  static const googleEnabled = bool.fromEnvironment('SUPABASE_GOOGLE_ENABLED');
 }

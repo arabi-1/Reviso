@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:reviso/app/theme/app_theme.dart';
-import 'package:reviso/app/theme/appearance.dart';
+import 'package:reviso/features/auth/application/auth_repository.dart';
+import 'package:reviso/features/auth/presentation/profile_settings.dart';
 import 'package:reviso/features/focus/presentation/focus_screen.dart';
 import 'package:reviso/features/review/presentation/review_screen.dart';
 import 'package:reviso/features/today/presentation/today_screen.dart';
@@ -27,7 +28,9 @@ enum Destination {
 }
 
 class AppShell extends StatefulWidget {
-  const AppShell({super.key});
+  const AppShell({super.key, required this.account});
+
+  final Account account;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -106,6 +109,7 @@ class _AppShellState extends State<AppShell> {
   );
 
   Widget _destinationPage() => switch (_selected) {
+    Destination.settings => ProfileSettings(account: widget.account),
     Destination.focus => const FocusScreen(),
     Destination.review => const ReviewScreen(),
     Destination.today => TodayScreen(
@@ -121,16 +125,7 @@ class _AppShellState extends State<AppShell> {
     children: [
       PageHeading(_selected.label),
       const SizedBox(height: Layout.gap),
-      if (_selected == Destination.settings) ...[
-        const Text('Profile will be available after account integration.'),
-        ListTile(
-          leading: const Icon(Icons.palette_outlined),
-          title: const Text('Appearance'),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => Navigator.pushNamed(context, AppearancePage.route),
-        ),
-      ] else
-        const Text('This workspace is in development.'),
+      const Text('This workspace is in development.'),
     ],
   );
 

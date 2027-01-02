@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reviso/app/app.dart';
+
+import 'support/test_app.dart';
 
 void main() {
   testWidgets('Switches from compact navigation to desktop sidebar', (
@@ -9,7 +9,7 @@ void main() {
   ) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(const ProviderScope(child: RevisoApp()));
+    await pumpSignedInApp(tester);
 
     expect(find.text('Reviso'), findsOneWidget);
     expect(find.byTooltip('More destinations'), findsOneWidget);
@@ -32,7 +32,7 @@ void main() {
   ) async {
     await tester.binding.setSurfaceSize(const Size(1440, 1024));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(const ProviderScope(child: RevisoApp()));
+    await pumpSignedInApp(tester);
     await tester.tap(find.text('Profile and Settings').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Appearance'));

@@ -59,6 +59,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
+    - assets/auth/welcome.png
     - assets/focus-light.jpg
     - assets/focus-dark.jpg
   fonts:

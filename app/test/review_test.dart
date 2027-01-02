@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reviso/app/app.dart';
+
+import 'support/test_app.dart';
 
 void main() {
   testWidgets('Review reveals, hides, navigates, rates and restarts', (
@@ -9,7 +9,7 @@ void main() {
   ) async {
     await tester.binding.setSurfaceSize(const Size(390, 1000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(const ProviderScope(child: RevisoApp()));
+    await pumpSignedInApp(tester);
     await tester.tap(find.widgetWithText(TextButton, 'Review'));
     await tester.pumpAndSettle();
 
@@ -55,7 +55,7 @@ void main() {
           tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
         );
 
-        await tester.pumpWidget(const ProviderScope(child: RevisoApp()));
+        await pumpSignedInApp(tester);
         expect(find.textContaining('Daily study goal'), findsOneWidget);
         final navigationType = width >= 1000 ? ListTile : TextButton;
         for (final (name, heading) in [
