@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:reviso/features/auth/application/auth_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -57,7 +58,25 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   void _authError(Object error) {
-    if (_account(_auth.currentSession) == null) _emit(const AuthSession());
+    if (_account(_auth.currentSession) != null) return;
+    const linkErrors = {
+      'otp_expired',
+      'bad_code_verifier',
+      'flow_state_expired',
+      'flow_state_not_found',
+      'access_denied',
+    };
+    _emit(
+      AuthSession(
+        linkFailed:
+            error is AuthPKCEGrantCodeExchangeError ||
+            (error is AuthException &&
+                (linkErrors.contains(error.code) ||
+                    linkErrors.contains(error.statusCode) ||
+                    error.message ==
+                        'Code verifier could not be found in local storage.')),
+      ),
+    );
   }
 
   void _emit(AuthSession session) {
@@ -88,9 +107,13 @@ class SupabaseAuthRepository implements AuthRepository {
       });
 
   @override
-  Future<void> sendRecovery(String email) => _mapErrors(
-    () => _auth.resetPasswordForEmail(email, redirectTo: redirectTo),
-  );
+  Future<void> sendRecovery(String email) => _mapErrors(() async {
+    try {
+      await _auth.resetPasswordForEmail(email, redirectTo: redirectTo);
+    } on AuthException catch (error) {
+      if (error.code != 'user_not_found') rethrow;
+    }
+  });
 
   @override
   Future<void> updatePassword(String password) => _mapErrors(() async {
@@ -114,15 +137,49 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<T> _mapErrors<T>(Future<T> Function() action) async {
     try {
       return await action();
-    } on AuthRetryableFetchException {
-      throw const AuthFailure(AuthProblem.network);
+    } on AuthRetryableFetchException catch (error) {
+      throw AuthFailure(
+        _isDeliveryError(error)
+            ? AuthProblem.mailDelivery
+            : AuthProblem.network,
+      );
     } on AuthException catch (error) {
-      throw AuthFailure(switch (error.code) {
-        'invalid_credentials' => AuthProblem.credentials,
-        'email_not_confirmed' => AuthProblem.unconfirmed,
-        'weak_password' || 'same_password' => AuthProblem.password,
+      throw AuthFailure(switch ((error.code, error.statusCode)) {
+        ('invalid_credentials', _) => AuthProblem.credentials,
+        ('email_not_confirmed', _) => AuthProblem.unconfirmed,
+        ('weak_password' || 'same_password', _) => AuthProblem.password,
+        ('over_email_send_rate_limit' || 'over_request_rate_limit', _) ||
+        (_, '429') => AuthProblem.rateLimit,
+        ('email_address_not_authorized' || 'email_provider_disabled', _) =>
+          AuthProblem.mailDelivery,
+        ('signup_disabled', _) => AuthProblem.registrationDisabled,
+        (
+          'request_timeout' || 'hook_timeout' || 'hook_timeout_after_retry',
+          _,
+        ) =>
+          AuthProblem.network,
+        _ when _isDeliveryError(error) => AuthProblem.mailDelivery,
         _ => AuthProblem.unavailable,
       });
     }
+  }
+
+  bool _isDeliveryError(AuthException error) {
+    var message = error.message;
+    // GoTrue wraps 5xx responses in a retryable error with the original body.
+    if (error is AuthRetryableFetchException && message.startsWith('{')) {
+      try {
+        final payload = jsonDecode(message);
+        if (payload is Map) {
+          final description = payload['msg'] ?? payload['message'];
+          if (description is String) message = description;
+        }
+      } on FormatException {
+        return false;
+      }
+    }
+    final lower = message.toLowerCase();
+    return lower.startsWith('error sending confirmation email') ||
+        lower.startsWith('error sending recovery email');
   }
 }

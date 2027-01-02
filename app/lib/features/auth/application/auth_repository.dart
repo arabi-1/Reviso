@@ -7,13 +7,27 @@ class Account {
 }
 
 class AuthSession {
-  const AuthSession({this.account, this.recovering = false});
+  const AuthSession({
+    this.account,
+    this.recovering = false,
+    this.linkFailed = false,
+  });
 
   final Account? account;
   final bool recovering;
+  final bool linkFailed;
 }
 
-enum AuthProblem { credentials, unconfirmed, password, network, unavailable }
+enum AuthProblem {
+  credentials,
+  unconfirmed,
+  password,
+  network,
+  mailDelivery,
+  rateLimit,
+  registrationDisabled,
+  unavailable,
+}
 
 class AuthFailure implements Exception {
   const AuthFailure(this.problem);

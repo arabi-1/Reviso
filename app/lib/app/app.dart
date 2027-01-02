@@ -39,7 +39,7 @@ class RevisoApp extends ConsumerWidget {
         ),
         'recovery' => const AuthForm(page: AuthPage.reset),
         _ when protected => AppShell(account: account),
-        _ => const WelcomeScreen(),
+        _ => WelcomeScreen(linkFailed: active?.linkFailed ?? false),
       },
       routes: {
         if (protected) AppearancePage.route: (_) => const AppearancePage(),

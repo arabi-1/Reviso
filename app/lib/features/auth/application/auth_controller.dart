@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:reviso/features/auth/application/auth_repository.dart';
 
@@ -72,8 +74,14 @@ class AuthActions extends Notifier<AuthActionState> {
     state = (busy: true, problem: null, notice: null);
     try {
       if (repository == null) throw const AuthFailure(AuthProblem.unavailable);
-      final notice = await operation(repository);
+      final notice = await operation(
+        repository,
+      ).timeout(const Duration(seconds: 20));
       if (ref.mounted) state = (busy: false, problem: null, notice: notice);
+    } on TimeoutException {
+      if (ref.mounted) {
+        state = (busy: false, problem: AuthProblem.network, notice: null);
+      }
     } on AuthFailure catch (error) {
       if (ref.mounted) {
         state = (busy: false, problem: error.problem, notice: null);

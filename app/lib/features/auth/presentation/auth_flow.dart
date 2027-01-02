@@ -10,7 +10,9 @@ import 'package:reviso/shared/editorial.dart';
 enum AuthPage { signIn, signUp, recovery, reset }
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
+  const WelcomeScreen({super.key, this.linkFailed = false});
+
+  final bool linkFailed;
 
   void _open(BuildContext context, AuthPage page) {
     Navigator.of(
@@ -38,6 +40,15 @@ class WelcomeScreen extends StatelessWidget {
         const Text(
           'A study companion for notes, flashcards, concept maps, and deep focus.',
         ),
+        if (linkFailed) ...[
+          const SizedBox(height: 12),
+          Semantics(
+            liveRegion: true,
+            child: const Text(
+              'This sign-in link could not be used. Request a new link and open it in the same browser or device.',
+            ),
+          ),
+        ],
         const SizedBox(height: 28),
         FilledButton(
           onPressed: () => _open(context, AuthPage.signUp),
@@ -391,7 +402,14 @@ String authProblemMessage(AuthProblem problem) => switch (problem) {
     'Confirm your email using the link we sent before signing in.',
   AuthProblem.password =>
     'Choose a stronger password you have not used before.',
-  AuthProblem.network => 'Check your connection and try again.',
+  AuthProblem.network =>
+    'The request did not finish. Check your connection and try again.',
+  AuthProblem.mailDelivery =>
+    'We could not send the email. If this persists, contact the app owner.',
+  AuthProblem.rateLimit =>
+    'Too many requests. Wait before trying again and check your inbox first.',
+  AuthProblem.registrationDisabled =>
+    'Account registration is currently closed.',
   AuthProblem.unavailable =>
     'Unable to complete the request. Please try again.',
 };

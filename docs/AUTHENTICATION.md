@@ -60,6 +60,16 @@ The button is disabled by default. To enable it in an environment:
 
 [Supabase Google sign-in guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
 
+## Troubleshoot signup and reset email
+
+Check the failed request in the project's Auth Logs. If the logs show an
+email rate limit, wait for the window to reset before retrying. If the
+recipient is unauthorized or delivery fails, inspect **Authentication →
+Email → SMTP Settings**. The built-in sender only delivers to eligible
+project team addresses. Use an eligible address for development or
+configure custom SMTP. Keep confirmation enabled while investigating.
+[Supabase email troubleshooting](https://supabase.com/kb/troubleshooting/not-receiving-auth-emails-from-the-supabase-project-OFSNzw)
+
 ## API boundary
 
 `GET /api/v1/health` stays public. `GET /api/v1/me` accepts a Supabase
